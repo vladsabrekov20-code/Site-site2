@@ -1,0 +1,284 @@
+/* Подключение аккуратного и читаемого шрифта */
+@import url('https://googleapis.com');
+
+:root {
+  --bg-color: #ffffff;         /* Чистый белый фон сайта */
+  --sidebar-bg: #f9f9f9;       /* Светло-серый фон для меню (как плашки на сайте) */
+  --card-bg: #ffffff;          /* Белые аккуратные карточки */
+  --text-main: #333333;        /* Спокойный темно-серый цвет текста вместо черного */
+  --text-muted: #666666;       /* Серый цвет для веса и описаний */
+  --accent-color: #5cb85c;     /* Фирменный травянисто-зелёный цвет с логотипа и линий drumshop */
+  --border-color: #e5e5e5;     /* Тонкие, едва заметные разделительные линии */
+  
+  --rules-bg: #f4faf4;         /* Мягкий зеленоватый фон для полезных рекомендаций */
+  --prohibited-bg: #fff5f5;    /* Мягкий красноватый фон для исключений */
+  --prohibited-text: #c9302c;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   ЛЕВОЕ МЕНЮ (САЙДБАР)
+   ========================================================================== */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar-bg);
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-right: 1px solid var(--border-color);
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+/* Логотип: зеленый акцент в начале */
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+}
+.logo::after {
+  content: ".";
+  color: var(--accent-color);
+}
+
+/* Поле поиска как на макете интернет-магазина */
+.search-box {
+  margin-bottom: 35px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cccccc;
+  border-radius: 4px; /* Мягкое скругление по стандартам e-commerce */
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text-main);
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 5px rgba(92, 184, 92, 0.3);
+}
+
+/* Навигация в стиле списка категорий товаров */
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none; /* Возвращаем обычный читаемый регистр букв */
+  letter-spacing: 0;
+  color: #555555;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.nav-item:hover {
+  background: #f0f0f0;
+  color: var(--text-main);
+}
+
+/* Активный день подсвечивается зеленым, как кнопки категорий */
+.nav-item.active {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ОСНОВНОЙ КОНТЕНТ (СПРАВА)
+   ========================================================================== */
+.main-content {
+  margin-left: 260px;
+  flex: 1;
+  padding: 45px;
+  box-sizing: border-box;
+}
+
+/* Описание диеты над каталогом */
+.header-info {
+  margin-bottom: 35px;
+  max-width: 800px;
+  border-left: 4px solid var(--accent-color); /* Зеленая декоративная линия слева */
+  padding-left: 15px;
+}
+
+.header-info p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.header-info strong {
+  color: var(--text-main);
+}
+
+/* Аккуратная сетка карточек товаров/дней */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+/* Минималистичная карточка */
+.grid-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Информационные плашки */
+.rules-card {
+  background: var(--rules-bg);
+  border-color: #d6eed6;
+}
+
+.prohibited-card {
+  background: var(--prohibited-bg);
+  border-color: #f5e1e1;
+}
+
+.prohibited-card h2 {
+  color: var(--prohibited-text);
+}
+
+.prohibited-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.prohibited-card li {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #555555;
+}
+
+/* Заголовки карточек */
+.grid-item h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 18px 0;
+  color: var(--text-main);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Контентные строки */
+.meal-row {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.meal-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Название приема пищи как метка свойства товара */
+.meal-name {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-color);
+  margin-bottom: 4px;
+}
+
+.meal-dish {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.meal-weight {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Кнопка поиска рецепта, стилизованная под обычную текстовую зеленую ссылку */
+.recipe-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline; /* Подчеркивание как у стандартной ссылки интернет-магазина */
+  padding: 0;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.recipe-btn:hover {
+  color: #3e8e41; /* Темно-зеленый при наведении */
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ ДЛЯ СМАРТФОНОВ
+   ========================================================================== */
+@media (max-width: 900px) {
+  body { flex-direction: column; }
+  
+  .sidebar {
+    width: 100%;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 15px;
+  }
+  
+  .logo { margin-bottom: 15px; text-align: left; }
+  .search-box { margin-bottom: 15px; }
+  
+  .nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+  .nav-menu::-webkit-scrollbar { display: none; }
+  
+  .nav-item { padding: 8px 12px; white-space: nowrap; }
+  .main-content { margin-left: 0; padding: 20px 15px; }
+  .masonry-grid { grid-template-columns: 1fr; gap: 20px; }
+}
